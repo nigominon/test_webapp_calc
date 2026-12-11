@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>計算アプリ</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>計算アプリ</h1>
+
+    <form method="POST">
+
+        <label>数字①：</label>
+        <input type="number" name="number1" step="any" required>
+
+        <br><br>
+
+        <label>演算子：</label>
+        <select name="operator">
+            <option value="+">＋</option>
+            <option value="-">－</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+        </select>
+
+        <br><br>
+
+        <label>数字②：</label>
+        <input type="number" name="number2" step="any" required>
+
+        <br><br>
+
+        <button type="submit">計算する</button>
+
+    </form>
+
+    {% if result is not none %}
+        <h2>計算結果：{{ result }}</h2>
+    {% endif %}
+
+    <h2>計算履歴</h2>
+
+<ul>
+    {% for row in history %}
+        <li>
+            {{ row[1] }} {{ row[2] }} {{ row[3] }} = {{ row[4] }}
+        </li>
+    {% endfor %}
+</ul>
+
+<form action="/delete" method="POST">
+    <button type="submit">履歴を削除</button>
+</form>
+
+</body>
+</html>
